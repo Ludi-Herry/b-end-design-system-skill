@@ -83,6 +83,20 @@ RULES = [
         "pattern": r'<(?:button|Button|a|input|select)[^>]*?\b(?:outline-none|focus:outline-none)\b(?![^>]*?\b(?:focus-visible:ring|focus:ring)\b)',
         "message": "检测到清除了默认 outline 但未补充 focus-visible:ring 聚焦环。键盘 Tab 导航用户将彻底丢失焦点位置，必须为交互控件补齐 Focus 态。",
     },
+    {
+        "id": "DS-010",
+        "name": "四周高浓度纯黑“脏手印”阴影（违反 EP29 阴影四参数规范）",
+        "severity": "WARNING",
+        "pattern": r'(?:box-shadow\s*:\s*0(?:px)?\s+0(?:px)?\s+\d+px[^;]*?rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0?\.[3-9]|shadow-\[0_0_\d+px[^]]*?rgba\(0,0,0,0?\.[3-9])',
+        "message": "检测到四周均匀偏移(0 0)且高不透明度(>=30%)纯黑阴影。阴影应仅向下投射(X=0, Y>0)、Blur>Y、Spread<=0、单层不透明度<=20%或用背景色调深。",
+    },
+    {
+        "id": "DS-011",
+        "name": "深色模式裸用纯黑背景（违反 EP28 深色模式四铁律）",
+        "severity": "WARNING",
+        "pattern": r'\bdark:bg-(?:black|\[#000(?:000)?\])\b',
+        "message": "检测到深色模式使用了纯黑背景(#000000)。深色底色应采用深灰而非纯黑，以保留阴影可见度、降低浅色字眩光，并按“越靠前越亮”拉开层级。",
+    },
 ]
 
 def audit_file(file_path: Path):

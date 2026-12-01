@@ -79,6 +79,18 @@ class AuditCommandTests(unittest.TestCase):
         self.assertIn("IO-ERR", result.stdout)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_dirty_shadow_and_pure_black_dark_mode_are_flagged(self):
+        target = self.root / "panel.tsx"
+        target.write_text(
+            '<div className="dark:bg-black" style={{ boxShadow: "0 0 20px rgba(0, 0, 0, 0.5)" }} />\n'
+            '<div style="box-shadow: 0 0 16px rgba(0, 0, 0, 0.45);" />\n',
+            encoding="utf-8",
+        )
+        result = self.run_audit(target)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("DS-010", result.stdout)
+        self.assertIn("DS-011", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

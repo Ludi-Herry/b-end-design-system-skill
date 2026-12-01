@@ -62,6 +62,12 @@
 - **UX × DX × AX 三效协同**：外置 Design Token、4px 对称间距体系、连续圆角（Squircle）与业界 Do/Don't 语义范例；低频说明用 `Tooltip` / `Alert` 按需折叠；
 - **按钮 6 态硬标准**：完整覆盖 Default / Hover / Active / Disabled / **Loading（转圈+防重锁）** / **Focus-visible（Tab 聚焦环）**，配合 AI 协作防注意力稀释协议。
 
+### 6. 表单语义、视觉精微与语义区块契约 (EP25/27/28/29/30/32)
+- **Switch / Checkbox / Radio 严格三分（EP25）**：拨即生效用 Switch（禁入需点保存的长表单、标签正向陈述禁问句）；多选与单项协议用 Checkbox（默认不勾、点文字同步勾选、支持半选 `indeterminate`）；2+ 互斥项用 Radio（必设默认项，允许不选显式加“不需要”）；
+- **光学居中三处修正（EP27）**：播放三角按重心居中（右移约 $w/6$）、圆/方混排视觉过冲、按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切上下余白；
+- **深色模式四铁律与阴影四参数（EP28/29）**：深灰底代纯黑、越靠前越亮、语义色单独配暗版（对比度 $\ge 4.5:1$）、白底图压暗；浮层阴影统一顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层黑不透明度 $\le 20\%$ 或底色降明度；
+- **标准区块术语与加载/空态边界（EP30/32）**：对齐网页/产品页 10 大标准区块与 HTML 语义标签以消灭人机指代歧义；整页用骨架屏、局部用转圈、`< 1s` 不显示、`> 10s` 用进度条；空状态严禁纯白留空。
+
 ---
 
 ## 仓库结构 (Repository Structure)
@@ -82,7 +88,7 @@ b-end-design-system-skill/
 │   ├── 04-composite-components.md              # 表格对齐与冻结列、FilterPanel三态、DescriptionGrid
 │   ├── 05-page-templates-and-archetypes.md     # 六大页面模板骨架与业务配方
 │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、40+ 条高频避坑红线
-│   └── 07-design-system-audit-checklist.md     # 15 项视觉与交互交付硬门禁
+│   └── 07-design-system-audit-checklist.md     # 30 项视觉与交互交付硬门禁
 │
 ├── templates/                        # 工业级开箱即用代码实战模板
 │   ├── list-page-template.tsx        # 标准查询表格 + 批量浮条 + 抽屉编辑 + 确认删除

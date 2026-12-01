@@ -26,7 +26,7 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
         │
 [步骤 5: 原子约束] ──► 坚守 Button 6 态与唯一主操作、Badge 浅底深字、4px 栅格 (references/01 & 02)
         │
-[步骤 6: 闭环走查] ──► 运行 25 项设计系统硬门禁与五态检查 (references/07)
+[步骤 6: 闭环走查] ──► 运行 30 项设计系统硬门禁与五态检查 (references/07)
 ```
 
 ---
@@ -64,6 +64,13 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
    - **按钮 6 种完整状态**：Default / Hover / Active / Disabled / **Loading（转圈+锁点击防重复付款）** / **Focus-visible（Tab 聚焦外框，严禁 `outline: none`）**，并附组件 Do/Don't 范例。
    - **AI 协作防死循环协议（AX）**：外置 `Design Token` 与页面模板组装，不靠对话口头约定；同一问题反复修改超过 5 轮未果时，立即开新窗口并只投喂最小充分切片上下文（避免注意力稀释与中途迷失）。
 
+7. **表单语义三分法、光学/深色/阴影精微门禁与标准区块术语（EP25/27/28/29/30/32）**：
+   - **Switch / Checkbox / Radio 严格三分（EP25）**：拨即生效用 **Switch**（严禁塞入需点击“保存”的长表单，标签写开启态正向陈述、禁用问句）；多选或需点提交的单项确认用 **Checkbox**（单项协议默认不勾、点击旁边文字 `<label>` 同步勾选、全选部分子项支持半选态 `indeterminate`）；2+ 互斥选项用 **Radio**（必设默认选中项，允许不选须显式加“不需要”选项）。
+   - **光学居中 3 处修正（EP27）**：播放三角按视觉重心居中（向右三角右移约 $w/6$，优先用成熟图标库）；圆/方同列时圆形做视觉过冲（如 24px 网格方 18px、圆 20px）；按钮文字用 CSS `text-box: trim-both cap alphabetic` 裁切字体上下余白后再居中。
+   - **深色模式 4 铁律（EP28）**：背景用深灰不用纯黑；层级按“越靠前越亮”拉开（背景最暗 → 卡片亮一档 → 浮层再亮一档）；所有语义与自定义色单独配深色版且正文对比度 $\ge 4.5:1$（小字争取 $7:1$）；白底图片适度压暗防发光刺眼。
+   - **浮层阴影 4 参数防“脏手印”（EP29）**：常规卡片默认纯平，仅真实浮层用投影；全页统一顶部单一光源（`X = 0`、`Y > 0`）、`Blur > Y`、`Spread ≤ 0` 不外撑、单层黑色不透明度 $\le 20\%$（或采用背景色同色相降明度），可 2–3 层近清晰远柔和叠加。
+   - **标准区块语义与加载/空态边界（EP30/32）**：SaaS 落地页与产品入口对齐 10 大标准区块术语及 `<header>`/`<nav>`/`<footer>` 语义标签（Hero 仅放顶区且 CTA $\le 2$、动作动词开头），消灭人机对话指代歧义；整页加载用骨架屏、局部单模块用转圈、`< 1s` 不显示 loading、`> 10s` 用进度条；空状态严禁留白，必给说明与第一步按钮。
+
 ---
 
 ## 深度参考规范库导航 (References Index)
@@ -71,9 +78,9 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 遇到具体设计决策时，精准查阅 `references/` 目录下的专门手册：
 
 - **基石与视觉法则**：[01-design-tokens-and-foundations.md](./references/01-design-tokens-and-foundations.md)
-  - 色彩语义四层分级、0.5px 微边框配方、同心圆角几何计算、去 AI 味四大纯粹性铁律（页面默认平/暖灰/单一强调色）。
+  - 色彩语义四层分级、深色模式四铁律 (EP28)、0.5px 微边框、同心圆角与光学居中三处修正 (EP27)、浮层阴影四参数 (EP29)、去 AI 味四大纯粹性铁律。
 - **基础原子组件**：[02-primitive-components.md](./references/02-primitive-components.md)
-  - Button 五层视觉阶梯、主操作判定五步法、Badge 业务映射表、Radio/Switch/Select 否定判据。
+  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射表、Switch/Checkbox/Radio 三分法与半选/默认项规范 (EP25)。
 - **浮层与反馈系统**：[03-overlays-dialog-drawer.md](./references/03-overlays-dialog-drawer.md)
   - 模态与阻断解耦、Modal vs Drawer 选型决策树、三档推荐尺寸与三分屏高度、从列表进入详情四大判据。
 - **复合组件与数据结构**：[04-composite-components.md](./references/04-composite-components.md)
@@ -83,7 +90,7 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 - **组件选型 7 大否定判据与反模式**：[06-component-priority-and-anti-patterns.md](./references/06-component-priority-and-anti-patterns.md)
   - 量级/频次/时长/重要性/语义/结构错配的退出机制、40+ 条高频避坑红线。
 - **交付前自查硬清单**：[07-design-system-audit-checklist.md](./references/07-design-system-audit-checklist.md)
-  - 25 项视觉与交互门禁走查表。
+  - 30 项视觉与交互门禁走查表。
 
 ---
 
