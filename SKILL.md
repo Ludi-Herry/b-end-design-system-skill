@@ -26,7 +26,7 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
         │
 [步骤 5: 原子约束] ──► 坚守 Button 6 态与唯一主操作、Badge 浅底深字、4px 栅格 (references/01 & 02)
         │
-[步骤 6: 闭环走查] ──► 运行 30 项设计系统硬门禁与五态检查 (references/07)
+[步骤 6: 闭环走查] ──► 运行 34 项设计系统硬门禁与五态检查 (references/07)
 ```
 
 ---
@@ -71,6 +71,12 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
    - **浮层阴影 4 参数防“脏手印”（EP29）**：常规卡片默认纯平，仅真实浮层用投影；全页统一顶部单一光源（`X = 0`、`Y > 0`）、`Blur > Y`、`Spread ≤ 0` 不外撑、单层黑色不透明度 $\le 20\%$（或采用背景色同色相降明度），可 2–3 层近清晰远柔和叠加。
    - **标准区块语义与加载/空态边界（EP30/32）**：SaaS 落地页与产品入口对齐 10 大标准区块术语及 `<header>`/`<nav>`/`<footer>` 语义标签（Hero 仅放顶区且 CTA $\le 2$、动作动词开头），消灭人机对话指代歧义；整页加载用骨架屏、局部单模块用转圈、`< 1s` 不显示 loading、`> 10s` 用进度条；空状态严禁留白，必给说明与第一步按钮。
 
+8. **液态玻璃分层、上下文菜单与表单键盘语义（EP33/36/37）**：
+   - **玻璃只给导航与浮层（EP37）**：Apple HIG 把液态玻璃定义为浮在内容之上、承载控件与导航（标签栏、侧边栏）的功能层，并写明内容层不用、要克制使用。B 端数据卡片、表格、KPI 卡一律纯平；需要玻璃时只用于顶栏、侧栏、浮动工具条与弹层，玻璃上的文字随底下内容保证对比度，并为 `prefers-reduced-transparency: reduce` 回退实底。“模糊 + 白边铺满卡片”是毛玻璃滥用，也是典型 AI 味。
+   - **右键 / 长按上下文菜单（EP33）**：只放与当前对象相关的操作；菜单平时看不见，表格行的常用操作（编辑、删除、复制）必须在操作列、详情或批量浮条里也能找到，不能只藏在右键菜单。
+   - **字母索引（EP33）**：客户、成员等超长名录可在右侧放 A–Z 索引，点字母跳组；有索引时行尾不再放箭头等尾部控件，避免误点。
+   - **表单字段键盘语义（EP36）**：工号、邮编、证件号、验证码等数字串用 `type="text"` + `inputmode="numeric"`，**禁用 `type="number"`**（出现加减步进按钮、吞掉开头的 0）；验证码加 `autocomplete="one-time-code"`。会在手机上打开的表单，给每个输入框配 `enterkeyhint`（中间框 `next`、最后一框 `go` 或 `done`、搜索框 `search`），让软键盘右下角键预告真实动作。`inputmode` 只决定键盘类型，不做校验。
+
 ---
 
 ## 深度参考规范库导航 (References Index)
@@ -78,11 +84,11 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 遇到具体设计决策时，精准查阅 `references/` 目录下的专门手册：
 
 - **基石与视觉法则**：[01-design-tokens-and-foundations.md](./references/01-design-tokens-and-foundations.md)
-  - 色彩语义四层分级、深色模式四铁律 (EP28)、0.5px 微边框、同心圆角与光学居中三处修正 (EP27)、浮层阴影四参数 (EP29)、去 AI 味四大纯粹性铁律。
+  - 色彩语义四层分级、深色模式四铁律 (EP28)、0.5px 微边框、同心圆角与光学居中三处修正 (EP27)、浮层阴影四参数 (EP29)、去 AI 味四大纯粹性铁律、液态玻璃使用边界 (EP37)。
 - **基础原子组件**：[02-primitive-components.md](./references/02-primitive-components.md)
-  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射表、Switch/Checkbox/Radio 三分法与半选/默认项规范 (EP25)。
+  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射表、Switch/Checkbox/Radio 三分法与半选/默认项规范 (EP25)、数字串字段与键盘语义 (EP36)。
 - **浮层与反馈系统**：[03-overlays-dialog-drawer.md](./references/03-overlays-dialog-drawer.md)
-  - 模态与阻断解耦、Modal vs Drawer 选型决策树、三档推荐尺寸与三分屏高度、从列表进入详情四大判据。
+  - 模态与阻断解耦、Modal vs Drawer 选型决策树、三档推荐尺寸与三分屏高度、从列表进入详情四大判据、右键上下文菜单与字母索引 (EP33)。
 - **复合组件与数据结构**：[04-composite-components.md](./references/04-composite-components.md)
   - DataGrid 表格列三向对齐、FilterPanel 三态、DescriptionGrid 四层区隔、BulkActionBar、五态覆盖法。
 - **六大页面模板骨架**：[05-page-templates-and-archetypes.md](./references/05-page-templates-and-archetypes.md)
@@ -90,7 +96,7 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 - **组件选型 7 大否定判据与反模式**：[06-component-priority-and-anti-patterns.md](./references/06-component-priority-and-anti-patterns.md)
   - 量级/频次/时长/重要性/语义/结构错配的退出机制、40+ 条高频避坑红线。
 - **交付前自查硬清单**：[07-design-system-audit-checklist.md](./references/07-design-system-audit-checklist.md)
-  - 30 项视觉与交互门禁走查表。
+  - 34 项视觉与交互门禁走查表。
 
 ---
 

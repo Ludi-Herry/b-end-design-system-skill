@@ -97,6 +97,20 @@ RULES = [
         "pattern": r'\bdark:bg-(?:black|\[#000(?:000)?\])\b',
         "message": "检测到深色模式使用了纯黑背景(#000000)。深色底色应采用深灰而非纯黑，以保留阴影可见度、降低浅色字眩光，并按“越靠前越亮”拉开层级。",
     },
+    {
+        "id": "DS-012",
+        "name": "数字串 / 验证码输入框使用 type=\"number\"（EP36）",
+        "severity": "WARNING",
+        "pattern": r'<input\b(?=[^>]*\btype\s*=\s*["\']number["\'])(?=[^>]*(?:one-time-code|otp|verif|captcha|code|zip|postal|employee|验证码|工号|邮编|证件))[^>]*>',
+        "message": "工号、邮编、证件号、验证码等数字串请改用 type=\"text\" + inputmode=\"numeric\"（验证码再加 autocomplete=\"one-time-code\"）。type=\"number\" 会出现加减步进按钮并吞掉开头的 0。",
+    },
+    {
+        "id": "DS-013",
+        "name": "内容卡片铺玻璃 / 模糊背景（违反 EP37 液态玻璃分层）",
+        "severity": "WARNING",
+        "pattern": r'(?=[^\n]*(?:\bcard\b|Card\b|-card\b|card-))[^\n]*(?:backdrop-blur|backdrop-filter)',
+        "message": "检测到卡片上使用 backdrop-filter / backdrop-blur。玻璃只用于顶栏、侧栏、浮动工具条与弹层，数据卡片、表格保持纯平，否则层级混乱且数字难以辨认。",
+    },
 ]
 
 def audit_file(file_path: Path):

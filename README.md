@@ -68,6 +68,11 @@
 - **深色模式四铁律与阴影四参数（EP28/29）**：深灰底代纯黑、越靠前越亮、语义色单独配暗版（对比度 $\ge 4.5:1$）、白底图压暗；浮层阴影统一顶部单光源（X=0, Y>0）、Blur > Y、Spread $\le 0$、单层黑不透明度 $\le 20\%$ 或底色降明度；
 - **标准区块术语与加载/空态边界（EP30/32）**：对齐网页/产品页 10 大标准区块与 HTML 语义标签以消灭人机指代歧义；整页用骨架屏、局部用转圈、`< 1s` 不显示、`> 10s` 用进度条；空状态严禁纯白留空。
 
+### 7. 液态玻璃分层、上下文菜单与表单键盘语义 (EP33/36/37)
+- **玻璃只给导航与浮层（EP37）**：数据卡片、表格、KPI 卡纯平；玻璃只用于顶栏、侧栏、浮动工具条与弹层，保证文字对比度并回退实底；“模糊 + 白边铺满卡片”是毛玻璃滥用；
+- **上下文菜单与字母索引（EP33）**：右键 / 长按菜单只放相关操作，常用操作在操作列或批量浮条也能找到；长名录 A–Z 索引行尾不放箭头；
+- **表单键盘语义（EP36）**：数字串用 `text + inputmode="numeric"`，禁用 `type="number"`；验证码加 `one-time-code`；移动端表单配 `enterkeyhint`。
+
 ---
 
 ## 仓库结构 (Repository Structure)
@@ -88,7 +93,7 @@ b-end-design-system-skill/
 │   ├── 04-composite-components.md              # 表格对齐与冻结列、FilterPanel三态、DescriptionGrid
 │   ├── 05-page-templates-and-archetypes.md     # 六大页面模板骨架与业务配方
 │   ├── 06-component-priority-and-anti-patterns.md # 七大否定判据、40+ 条高频避坑红线
-│   └── 07-design-system-audit-checklist.md     # 30 项视觉与交互交付硬门禁
+│   └── 07-design-system-audit-checklist.md     # 34 项视觉与交互交付硬门禁
 │
 ├── templates/                        # 工业级开箱即用代码实战模板
 │   ├── list-page-template.tsx        # 标准查询表格 + 批量浮条 + 抽屉编辑 + 确认删除

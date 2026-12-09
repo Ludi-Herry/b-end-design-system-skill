@@ -91,6 +91,19 @@ class AuditCommandTests(unittest.TestCase):
         self.assertIn("DS-010", result.stdout)
         self.assertIn("DS-011", result.stdout)
 
+    def test_number_code_field_and_glass_card_are_flagged(self):
+        target = self.root / "form.tsx"
+        target.write_text(
+            '<input type="number" autoComplete="one-time-code" />\n'
+            '<div className="card backdrop-blur-md border-white/40" />\n'
+            '<input type="text" inputMode="numeric" autoComplete="one-time-code" />\n',
+            encoding="utf-8",
+        )
+        result = self.run_audit(target)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("DS-012", result.stdout)
+        self.assertIn("DS-013", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
