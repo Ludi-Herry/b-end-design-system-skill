@@ -26,7 +26,7 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
         │
 [步骤 5: 原子约束] ──► 坚守 Button 6 态与唯一主操作、Badge 浅底深字、4px 栅格 (references/01 & 02)
         │
-[步骤 6: 闭环走查] ──► 运行 34 项设计系统硬门禁与五态检查 (references/07)
+[步骤 6: 闭环走查] ──► 运行 38 项设计系统硬门禁与五态检查 (references/07)
 ```
 
 ---
@@ -77,6 +77,13 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
    - **字母索引（EP33）**：客户、成员等超长名录可在右侧放 A–Z 索引，点字母跳组；有索引时行尾不再放箭头等尾部控件，避免误点。
    - **表单字段键盘语义（EP36）**：工号、邮编、证件号、验证码等数字串用 `type="text"` + `inputmode="numeric"`，**禁用 `type="number"`**（出现加减步进按钮、吞掉开头的 0）；验证码加 `autocomplete="one-time-code"`。会在手机上打开的表单，给每个输入框配 `enterkeyhint`（中间框 `next`、最后一框 `go` 或 `done`、搜索框 `search`），让软键盘右下角键预告真实动作。`inputmode` 只决定键盘类型，不做校验。
 
+9. **截断与格式化、禁用说明与人机验证（EP38/39 · 社区排版词汇）**：
+   - **截断留出能认的部分（社区）**：卡片和列表文案超过 2–3 行用 `line-clamp` 收成省略号，悬停或展开看全文，不让卡片高度撑爆；长文件名用中间截断，保留开头和扩展名（`季度结算报表…终版.xlsx`）。
+   - **时间与长数字按读法显示（社区）**：列表时间用相对时间（`5 分钟前`），超过一周改显示日期，悬停给完整 `YYYY-MM-DD HH:mm:ss`；审计日志、财务流水和筛选条件仍用绝对时间。银行账号、卡号、长单号展示时每 4 位空一格，复制时去掉空格。
+   - **并排卡片底对齐、按内容配框宽、头像叠排（社区）**：并排卡片字数不同时，卡片纵向 flex、底部按钮 `margin-top: auto` 锁在同一条线；输入框按要填内容的长度给宽度（邮编短、地址长），短字段能并排就并排；多个协作者头像负间距叠排、每个加 2px 底色描边，多出的折成 `+N`。
+   - **禁用要说还差什么（EP39）**：条件不够的按钮和入口置灰留在原位，不隐藏；悬停或旁边小字说明还差哪一步（如“先选择审批人”）。
+   - **人机验证按风险分级（EP38）**：拖准拼图不等于通过，验证方还看拖动轨迹、设备和网络环境。登录页优先无感验证，只在风险高时出题；松紧档位是产品决策，按场景调。失败后原地换新题，提示不暗示用户操作错了。
+
 ---
 
 ## 深度参考规范库导航 (References Index)
@@ -84,19 +91,19 @@ tags: [design-system, ui-ux, b-end, components, rules, archetypes]
 遇到具体设计决策时，精准查阅 `references/` 目录下的专门手册：
 
 - **基石与视觉法则**：[01-design-tokens-and-foundations.md](./references/01-design-tokens-and-foundations.md)
-  - 色彩语义四层分级、深色模式四铁律 (EP28)、0.5px 微边框、同心圆角与光学居中三处修正 (EP27)、浮层阴影四参数 (EP29)、去 AI 味四大纯粹性铁律、液态玻璃使用边界 (EP37)。
+  - 色彩语义四层分级、深色模式四铁律 (EP28)、0.5px 微边框、同心圆角与光学居中三处修正 (EP27)、浮层阴影四参数 (EP29)、去 AI 味四大纯粹性铁律、液态玻璃使用边界 (EP37)、截断与时间数字格式化（社区）。
 - **基础原子组件**：[02-primitive-components.md](./references/02-primitive-components.md)
-  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射表、Switch/Checkbox/Radio 三分法与半选/默认项规范 (EP25)、数字串字段与键盘语义 (EP36)。
+  - Button 五层视觉阶梯与 6 态规范、主操作判定五步法、Badge 业务映射表、Switch/Checkbox/Radio 三分法与半选/默认项规范 (EP25)、数字串字段与键盘语义 (EP36)、禁用态说明原因 (EP39)。
 - **浮层与反馈系统**：[03-overlays-dialog-drawer.md](./references/03-overlays-dialog-drawer.md)
   - 模态与阻断解耦、Modal vs Drawer 选型决策树、三档推荐尺寸与三分屏高度、从列表进入详情四大判据、右键上下文菜单与字母索引 (EP33)。
 - **复合组件与数据结构**：[04-composite-components.md](./references/04-composite-components.md)
   - DataGrid 表格列三向对齐、FilterPanel 三态、DescriptionGrid 四层区隔、BulkActionBar、五态覆盖法。
 - **六大页面模板骨架**：[05-page-templates-and-archetypes.md](./references/05-page-templates-and-archetypes.md)
-  - 列表页 5 种形态、数据界面查询与时间检索四大骨架、复杂图表跨端响应式断点、看板 KPI 约束。
+  - 列表页 5 种形态、数据界面查询与时间检索四大骨架、复杂图表跨端响应式断点、看板 KPI 约束、登录页人机验证分级 (EP38)。
 - **组件选型 7 大否定判据与反模式**：[06-component-priority-and-anti-patterns.md](./references/06-component-priority-and-anti-patterns.md)
   - 量级/频次/时长/重要性/语义/结构错配的退出机制、40+ 条高频避坑红线。
 - **交付前自查硬清单**：[07-design-system-audit-checklist.md](./references/07-design-system-audit-checklist.md)
-  - 34 项视觉与交互门禁走查表。
+  - 38 项视觉与交互门禁走查表。
 
 ---
 
